@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03060d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BKMS MULTISERVICE">
+<title>BKMS MULTISERVICE — New Generation V5</title>
+<style>
+:root{--bg:#03060d;--bg2:#07101d;--card:rgba(12,23,40,.72);--blue:#00a8ff;--blue2:#006dff;--gold:#ffd23f;--green:#8be34f;--pink:#ff4fd8;--white:#f8fbff;--muted:#9eacbd;--line:rgba(255,255,255,.09);--shadow:0 30px 90px #0008}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;color:var(--white);overflow-x:hidden;background:radial-gradient(circle at 10% -10%,#00a8ff30,transparent 30%),radial-gradient(circle at 90% 10%,#ffd23f18,transparent 25%),linear-gradient(180deg,#03060d,#06101d 50%,#03060d)}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:-2;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:45px 45px}body.lock{overflow:hidden}a{text-decoration:none;color:inherit}button,input,textarea,select{font:inherit}button{cursor:pointer}.container{width:min(1180px,92%);margin:auto}.glow{position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(110px);opacity:.12;pointer-events:none;z-index:-1}.g1{background:var(--blue);left:-130px;top:35%}.g2{background:var(--pink);right:-150px;top:65%}
+.loader{position:fixed;inset:0;background:#02050b;z-index:9999;display:grid;place-items:center;transition:.6s}.loader.hide{opacity:0;visibility:hidden}.loader-box{text-align:center}.loader-logo{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin:auto;border:4px solid var(--blue);border-right-color:var(--gold);font-size:34px;font-weight:900;box-shadow:0 0 50px #00a8ff4d;animation:spin 1.5s linear infinite}.loader-box b{display:block;margin-top:20px;font-size:25px;letter-spacing:4px}.loader-box span{font-size:9px;letter-spacing:7px;color:var(--blue)}.loader-bar{width:190px;height:3px;background:#172435;border-radius:10px;margin:18px auto;overflow:hidden}.loader-bar i{display:block;width:45%;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));animation:load 1.2s infinite}@keyframes load{to{transform:translateX(350%)}}@keyframes spin{to{transform:rotate(360deg)}}
+header{position:sticky;top:0;z-index:100;background:#03060dbc;backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--blue);border-right-color:var(--gold);font-weight:900;font-size:20px;box-shadow:0 0 25px #00a8ff40}.brand strong{font-size:20px}.brand small{display:block;color:var(--blue);font-size:9px;letter-spacing:4px}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:13px}.navlinks a:hover{color:#fff}.nav-actions{display:flex;gap:8px}.navbtn{border:1px solid var(--line);background:#ffffff0a;color:#fff;border-radius:12px;padding:10px 13px}.navbtn.cart{border-color:#00a8ff66;background:#00a8ff17}.count{color:var(--gold);font-weight:900}
+section{padding:75px 0}.hero{padding:90px 0 65px;min-height:690px;display:grid;align-items:center}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffd23f59;background:#ffd23f0d;color:var(--gold);border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:1px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);animation:pulse 1.8s infinite}@keyframes pulse{50%{transform:scale(1.5);opacity:.5}}.hero h1{font-size:clamp(45px,6vw,82px);line-height:.94;letter-spacing:-4px;margin:22px 0}.gradient{background:linear-gradient(100deg,#fff 8%,var(--blue) 52%,var(--gold) 92%);background-clip:text;color:transparent}.hero p{font-size:17px;color:var(--muted);line-height:1.8;max-width:650px}.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:13px;padding:13px 18px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 10px 30px #006dff38}.secondary{background:#ffffff0a;border-color:var(--line);color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:35px}.stat{padding:17px;border:1px solid var(--line);background:#ffffff09;border-radius:16px}.stat b{font-size:21px}.stat span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.visual{min-height:410px;border:1px solid #00a8ff40;border-radius:35px;background:radial-gradient(circle at 50% 40%,#00a8ff3b,transparent 35%),linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:var(--shadow);position:relative;display:grid;place-items:center;overflow:hidden;transform-style:preserve-3d;transition:transform .15s}.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff14 50%,transparent 80%);transform:translateX(-100%);animation:shine 5s infinite}@keyframes shine{50%,100%{transform:translateX(100%)}}.orbit{position:absolute;width:310px;height:310px;border:1px solid #00a8ff4d;border-radius:50%;animation:spin 18s linear infinite}.orbit:after{content:"";position:absolute;width:12px;height:12px;background:var(--gold);border-radius:50%;top:30px;left:45px;box-shadow:0 0 22px var(--gold)}.core{text-align:center;z-index:2}.core b{font-size:90px;letter-spacing:-7px;text-shadow:0 0 45px #00a8ff59}.core small{display:block;color:var(--blue);letter-spacing:9px;font-weight:800}.float{position:absolute;padding:10px 13px;border:1px solid var(--line);background:#050a12b3;backdrop-filter:blur(12px);border-radius:12px;font-size:11px;animation:float 4s ease-in-out infinite;z-index:3}.f1{top:28px;left:25px}.f2{right:25px;top:95px;animation-delay:1s}.f3{bottom:32px;left:50px;animation-delay:2s}.f4{right:35px;bottom:45px;animation-delay:1.5s}@keyframes float{50%{transform:translateY(-8px)}}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:900}h2{font-size:39px;letter-spacing:-1.5px;margin:8px 0}.section-head p{color:var(--muted);max-width:540px;line-height:1.7}.searchrow{display:flex;gap:10px;margin-bottom:18px}.search{flex:1;padding:14px 16px;border:1px solid var(--line);background:#ffffff09;color:#fff;border-radius:14px;outline:none}.search:focus{border-color:#00a8ff8c}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#ffffff09;color:var(--muted)}.filter.active,.filter:hover{color:#fff;border-color:#00a8ff8c;background:#00a8ff17}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{border:1px solid var(--line);border-radius:22px;padding:21px;background:linear-gradient(145deg,#ffffff10,#ffffff04);display:flex;flex-direction:column;min-height:300px;transition:.25s;position:relative;overflow:hidden}.product:hover{transform:translateY(-7px);border-color:#00a8ff73;box-shadow:var(--shadow)}.serviceicon{width:55px;height:55px;display:grid;place-items:center;border-radius:16px;background:#00a8ff1a;border:1px solid #00a8ff38;font-size:26px;margin-bottom:17px}.product h3{font-size:18px;margin-bottom:9px}.product p{color:var(--muted);font-size:13px;line-height:1.65;flex:1}.price{color:var(--gold);font-weight:900;margin:13px 0}.product .btn{width:100%}.gold .serviceicon{background:#ffd23f1a;border-color:#ffd23f40}.green .serviceicon{background:#8be34f1a;border-color:#8be34f40}.favorite{position:absolute;right:15px;top:15px;border:0;background:#ffffff0d;color:#9eacbd;width:34px;height:34px;border-radius:10px}.favorite.active{color:#ff5d9e;background:#ff5d9e1f}
+.reveal{opacity:0;transform:translateY(28px);transition:.7s}.reveal.show{opacity:1;transform:none}.features,.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature,.review{padding:23px;border-radius:20px;background:linear-gradient(145deg,#00a8ff14,#ffffff06);border:1px solid var(--line)}.feature p,.review p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:9px}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.gallerycard{min-height:180px;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(135deg,#00a8ff22,#ffd23f0d)}.gallerycard:nth-child(2){background:linear-gradient(135deg,#ff4fd822,#00a8ff0d)}.gallerycard:nth-child(3){background:linear-gradient(135deg,#ffd23f22,#ffffff08)}.gallerycard:nth-child(4){background:linear-gradient(135deg,#8be34f22,#00a8ff0d)}.gallerycard span{font-size:11px;color:#b8c5d4;margin-top:5px}.stars{color:var(--gold);letter-spacing:2px}
+.drawer{position:fixed;inset:0;z-index:300;visibility:hidden}.drawer.open{visibility:visible}.overlay{position:absolute;inset:0;background:#000b;backdrop-filter:blur(5px);opacity:0;transition:.25s}.drawer.open .overlay{opacity:1}.panel{position:absolute;right:0;top:0;width:min(460px,95vw);height:100%;background:#07111e;border-left:1px solid var(--line);padding:22px;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;box-shadow:-30px 0 80px #0008}.drawer.open .panel{transform:translateX(0)}.carthead{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:#fff;font-size:29px}.items{flex:1;overflow:auto;margin:10px 0}.item{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.item button{border:0;background:none;color:#ff7e7e}.summary{padding:15px;border:1px solid var(--line);border-radius:14px;background:#ffffff06;margin-bottom:10px}.form{display:grid;gap:9px}.form input,.form textarea,.form select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0b1726;color:#fff;outline:none}.form textarea{min-height:75px;resize:vertical}.note{color:var(--muted);font-size:10px;line-height:1.5}.contactgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.contactbox{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#00a8ff14,#ffffff06)}.contactlist{display:grid;gap:10px;margin-top:18px}.contactitem{padding:14px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.wa{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font-size:25px;box-shadow:0 12px 35px #25d3664d;z-index:150}.top{position:fixed;right:20px;bottom:88px;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#08121edb;color:#fff;z-index:150;opacity:0;pointer-events:none;transition:.2s}.top.show{opacity:1;pointer-events:auto}.toast{position:fixed;left:50%;bottom:25px;z-index:500;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#0c1b2d;border:1px solid #00a8ff66;padding:12px 16px;border-radius:13px;box-shadow:var(--shadow);transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr}.visual{min-height:330px}.products{grid-template-columns:repeat(2,1fr)}.features,.reviews{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.contactgrid{grid-template-columns:1fr}}@media(max-width:560px){.hero{padding-top:50px}.visual{display:none}.hero h1{letter-spacing:-2.5px}.products,.features,.reviews,.gallery{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:10px}.searchrow{display:block}.searchrow .btn{width:100%;margin-top:8px}}
+
+/* ===== BKMS V5 APP EXPERIENCE ===== */
+:root{
+  --radius-xl:28px;
+  --glass:rgba(255,255,255,.075);
+}
+body{padding-bottom:0}
+.appbar{
+  display:none;
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:240;
+  padding:8px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(4,10,18,.88);backdrop-filter:blur(22px);
+  border-radius:22px;box-shadow:0 18px 60px #000b;
+  grid-template-columns:repeat(5,1fr);gap:5px;
+}
+.appbar a,.appbar button{
+  border:0;background:transparent;color:var(--muted);padding:8px 4px;
+  border-radius:15px;text-align:center;font-size:10px;font-weight:800;
+}
+.appbar a span,.appbar button span{display:block;font-size:19px;margin-bottom:3px}
+.appbar a.active,.appbar button.active{color:#fff;background:#00a8ff18}
+.wifi-section{
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 85% 30%,#00a8ff20,transparent 35%),
+             linear-gradient(145deg,#071524,#030811);
+}
+.wifi-hero{
+  display:grid;grid-template-columns:1fr 1.25fr;gap:25px;align-items:center
+}
+.wifi-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+  border:1px solid #00a8ff50;background:#00a8ff10;color:#7bd8ff;font-size:10px;font-weight:900;
+  letter-spacing:1.5px
+}
+.wifi-title{font-size:clamp(34px,5vw,58px);line-height:1;margin:14px 0}
+.wifi-title span{color:var(--blue)}
+.wifi-plans{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.wifi-plan{
+  position:relative;padding:18px 13px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(145deg,#ffffff0d,#ffffff04);transition:.25s;overflow:hidden
+}
+.wifi-plan:hover{transform:translateY(-5px);border-color:#00a8ff70;box-shadow:0 20px 50px #0007}
+.wifi-plan.hot{border-color:#ffd23f55;background:linear-gradient(145deg,#ffd23f12,#ffffff04)}
+.wifi-plan small{color:var(--muted);font-size:10px}.wifi-plan b{display:block;font-size:25px;color:var(--gold);margin:7px 0}
+.wifi-plan strong{font-size:12px}.wifi-plan button{width:100%;margin-top:13px;padding:9px;border-radius:10px;border:1px solid #00a8ff40;background:#00a8ff12;color:#fff;font-weight:800}
+.wifi-visual{
+  min-height:250px;border:1px solid #00a8ff35;border-radius:30px;
+  background:radial-gradient(circle at 50% 50%,#00a8ff28,transparent 38%);
+  display:grid;place-items:center;position:relative;overflow:hidden
+}
+.wifi-ring{width:185px;height:185px;border:1px solid #00a8ff55;border-radius:50%;position:relative;box-shadow:0 0 70px #00a8ff20}
+.wifi-ring:before,.wifi-ring:after{content:"";position:absolute;inset:22px;border:1px solid #00a8ff45;border-radius:50%}
+.wifi-ring:after{inset:48px}
+.wifi-symbol{position:absolute;inset:0;display:grid;place-items:center;font-size:72px;text-shadow:0 0 35px #00a8ff}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}
+.quick{
+  padding:16px;border:1px solid var(--line);border-radius:18px;background:#ffffff07;
+  display:flex;align-items:center;gap:12px;transition:.2s
+}
+.quick:hover{transform:translateY(-3px);border-color:#00a8ff50}
+.quick i{font-style:normal;font-size:24px}.quick b{font-size:12px}.quick small{display:block;color:var(--muted);margin-top:3px}
+.v5-pill{display:inline-flex;gap:7px;align-items:center;padding:7px 10px;border-radius:999px;background:#8be34f12;color:#baff8e;border:1px solid #8be34f30;font-size:10px;font-weight:900}
+@media(max-width:900px){
+  .wifi-hero{grid-template-columns:1fr}
+  .wifi-visual{display:none}
+  .wifi-plans{grid-template-columns:repeat(2,1fr)}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  body{padding-bottom:88px}
+  .appbar{display:grid}
+  .wifi-plans{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:1fr}
+  .wifi-plan{padding:17px}
+}
+</style>
+
+<style>
+.quote-modal{position:fixed;inset:0;z-index:600;visibility:hidden;display:grid;place-items:center;padding:18px}
+.quote-modal.open{visibility:visible}.quote-backdrop{position:absolute;inset:0;background:#000c;backdrop-filter:blur(8px);opacity:0;transition:.25s}.quote-modal.open .quote-backdrop{opacity:1}
+.quote-card{position:relative;width:min(620px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#0a1727,#050b13);border:1px solid #00a8ff55;border-radius:28px;padding:26px;box-shadow:0 35px 100px #000c;transform:translateY(20px) scale(.97);transition:.3s}.quote-modal.open .quote-card{transform:none}
+.quote-top{display:flex;justify-content:space-between;align-items:flex-start}.quote-top h2{margin-bottom:5px}.quote-steps{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0;padding-bottom:15px;border-bottom:1px solid var(--line)}.quote-steps span{font-size:10px;color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:999px}.quote-steps .active{color:#fff;border-color:#00a8ff66;background:#00a8ff15}
+.quote-selected{padding:15px;border-radius:15px;background:#00a8ff0c;border:1px solid #00a8ff35;margin-bottom:14px}.quote-list{display:grid;gap:7px;margin-top:9px;color:#cbd7e4;font-size:12px}.quote-list small{color:var(--gold)}.quote-actions{display:flex;gap:9px;margin-top:3px}.quote-actions .btn{flex:1}
+@media(max-width:560px){.quote-card{padding:20px}.quote-actions{flex-direction:column}}
+</style>
+
+<style>
+.admin-modal{position:fixed;inset:0;z-index:800;display:none;background:#02050bd9;backdrop-filter:blur(10px)}
+.admin-modal.open{display:block}.admin-shell{width:min(1180px,94%);height:min(900px,94vh);margin:3vh auto;background:#07111e;border:1px solid #00a8ff45;border-radius:28px;overflow:hidden;box-shadow:0 40px 120px #000d;display:grid;grid-template-columns:225px 1fr}
+.admin-side{background:#040a12;border-right:1px solid var(--line);padding:20px}.admin-brand{font-weight:900;font-size:20px;margin-bottom:25px}.admin-brand small{display:block;color:var(--blue);font-size:8px;letter-spacing:4px;margin-top:4px}.admin-nav{display:grid;gap:7px}.admin-nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:12px;text-align:left;border-radius:11px}.admin-nav button.active,.admin-nav button:hover{color:#fff;background:#00a8ff14;border-color:#00a8ff30}.admin-main{padding:25px;overflow:auto}.admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.admin-head h2{margin:0}.admin-close{border:0;background:#ffffff0b;color:#fff;border-radius:10px;padding:9px 13px}.admin-view{display:none}.admin-view.active{display:block}.dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.dash-card{padding:18px;border:1px solid var(--line);border-radius:17px;background:#ffffff08}.dash-card b{font-size:27px}.dash-card span{display:block;color:var(--muted);font-size:11px;margin-top:5px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-form .full{grid-column:1/-1}.admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0b1726;color:#fff;outline:none}.admin-form textarea{min-height:90px}.admin-list{display:grid;gap:10px;margin-top:18px}.admin-service{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff06}.admin-service small{color:var(--muted)}.admin-actions{display:flex;gap:7px;flex-wrap:wrap}.mini{border:1px solid var(--line);background:#ffffff08;color:#fff;border-radius:9px;padding:7px 9px;font-size:11px}.danger{color:#ff8c8c;border-color:#ff6b6b30}.admin-login{position:fixed;inset:0;z-index:900;display:none;place-items:center;background:#02050bf2;backdrop-filter:blur(12px)}.admin-login-card{width:min(420px,92%);padding:28px;border:1px solid #00a8ff50;border-radius:24px;background:#07111e;box-shadow:0 30px 100px #000d}.admin-login-card input{width:100%;margin:10px 0;padding:13px;border-radius:11px;border:1px solid var(--line);background:#0b1726;color:#fff}.admin-login-card .btn{width:100%}.admin-error{color:#ff8d8d;font-size:12px;min-height:18px}.admin-launch{margin-left:8px}@media(max-width:800px){.admin-shell{grid-template-columns:1fr}.admin-side{display:none}.dashboard-grid{grid-template-columns:repeat(2,1fr)}.admin-form{grid-template-columns:1fr}.admin-form .full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-box"><div class="loader-logo">B</div><b>BKMS</b><span>SERVICE</span><div class="loader-bar"><i></i></div></div></div>
+<div class="glow g1"></div><div class="glow g2"></div>
+
+<header><div class="container nav">
+<a href="#" class="brand"><div class="logo">B</div><div><strong>BKMS</strong><small>SERVICE</small></div></a>
+<nav class="navlinks"><a href="#wifi">📶 Wi-Fi</a><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#avantages">Pourquoi nous</a><a href="#contact">Contact</a></nav>
+<div class="nav-actions"><button class="navbtn" onclick="focusSearch()">⌕</button><button class="navbtn cart" onclick="openCart()">🛒 <span class="count" id="count">0</span></button><button class="navbtn admin-launch" onclick="openAdminLogin()">🔐 Admin</button></div>
+</div></header>
+
+<main>
+<section class="hero"><div class="container hero-grid">
+<div class="reveal"><span class="badge"><i class="dot"></i> BKMS MULTISERVICE • NEW GENERATION V5</span>
+<h1>Votre projet.<br><span class="gradient">Notre savoir-faire.</span></h1>
+<p>Informatique, création graphique, assistance et débroussaillage : une expérience moderne pour demander vos prestations rapidement à Abidjan.</p>
+<div class="actions"><a class="btn primary" href="#services">Explorer les services →</a><a class="btn secondary" href="https://wa.me/2250704062815" target="_blank">💬 WhatsApp</a></div>
+<div class="stats"><div class="stat"><b>10+</b><span>Services</span></div><div class="stat"><b>24/7</b><span>Demande en ligne</span></div><div class="stat"><b>2</b><span>Contacts</span></div><div class="stat"><b>CI</b><span>Abidjan</span></div></div>
+</div>
+<div class="visual reveal" id="visual"><div class="orbit"></div><div class="core"><b>BKMS</b><small>SERVICE</small></div><div class="float f1">⚡ Rapide</div><div class="float f2">💻 Informatique</div><div class="float f3">🎨 Design</div><div class="float f4">🌿 Terrain</div></div>
+</div></section>
+
+
+<section id="wifi" class="wifi-section">
+  <div class="container">
+    <div class="wifi-hero">
+      <div class="reveal">
+        <span class="wifi-badge">📶 BKMS WIFI • ACCÈS RAPIDE</span>
+        <h2 class="wifi-title">Internet quand<br><span>vous en avez besoin.</span></h2>
+        <p style="color:var(--muted);line-height:1.75;max-width:560px">
+          Choisissez votre durée d'accès Wi-Fi, puis envoyez votre demande à BKMS MULTISERVICE.
+          Le code est communiqué après confirmation.
+        </p>
+        <div class="actions">
+          <span class="v5-pill">● Service disponible sur demande</span>
+        </div>
+      </div>
+      <div class="wifi-visual reveal">
+        <div class="wifi-ring"><div class="wifi-symbol">⌁</div></div>
+        <div class="float f1">⚡ Rapide</div>
+        <div class="float f2">🔐 Accès contrôlé</div>
+        <div class="float f3">📱 Mobile</div>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:45px">
+      <div><div class="eyebrow">FORMULES BKMS WIFI</div><h2>Choisissez votre accès</h2></div>
+      <p>Les tarifs affichés sont ceux de votre catalogue actuel. La remise du code intervient après confirmation de la commande.</p>
+    </div>
+
+    <div class="wifi-plans">
+      <article class="wifi-plan reveal">
+        <small>ACCÈS COURT</small><b>100 F</b><strong>3 heures</strong>
+        <button onclick="addWifiToCart('Code Wi-Fi — 3 heures','100 F','3 heures')">Commander</button>
+      </article>
+      <article class="wifi-plan reveal">
+        <small>JOURNÉE</small><b>300 F</b><strong>24 heures</strong>
+        <button onclick="addWifiToCart('Code Wi-Fi — 24 heures','300 F','24 heures')">Commander</button>
+      </article>
+      <article class="wifi-plan reveal">
+        <small>WEEK-END / COURT SÉJOUR</small><b>500 F</b><strong>3 jours</strong>
+        <button onclick="addWifiToCart('Code Wi-Fi — 3 jours','500 F','3 jours')">Commander</button>
+      </article>
+      <article class="wifi-plan hot reveal">
+        <small>POPULAIRE</small><b>1 000 F</b><strong>1 semaine</strong>
+        <button onclick="addWifiToCart('Code Wi-Fi — 1 semaine','1 000 F','1 semaine')">Commander</button>
+      </article>
+      <article class="wifi-plan reveal">
+        <small>LONGUE DURÉE</small><b>2 500 F</b><strong>1 mois</strong>
+        <button onclick="addWifiToCart('Code Wi-Fi — 1 mois','2 500 F','1 mois')">Commander</button>
+      </article>
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick reveal"><i>🔐</i><div><b>Accès contrôlé</b><small>Commande validée avant remise</small></div></div>
+      <div class="quick reveal"><i>⚡</i><div><b>Demande rapide</b><small>Panier + WhatsApp</small></div></div>
+      <div class="quick reveal"><i>📱</i><div><b>Mobile First</b><small>Conçu pour téléphone</small></div></div>
+      <div class="quick reveal"><i>💬</i><div><b>Assistance</b><small>Contact direct BKMS</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services"><div class="container">
+<div class="section-head reveal"><div><div class="eyebrow">CATALOGUE INTELLIGENT</div><h2>Choisissez votre service</h2></div><p>Recherchez, filtrez, ajoutez vos prestations au panier puis envoyez votre demande directement sur WhatsApp.</p></div>
+<div class="searchrow reveal"><input class="search" id="search" placeholder="🔎 Rechercher : logo, dépannage, flyer..." oninput="searchServices()"><button class="btn secondary" onclick="clearSearch()">Effacer</button></div><div class="actions reveal" style="margin:0 0 22px"><button class="btn primary" onclick="openQuote()">🧾 Demander un devis personnalisé</button><button class="btn secondary" onclick="openCart()">🛒 Voir ma demande (<span id="count2">0</span>)</button></div>
+<div class="filters reveal"><button class="filter active" onclick="filterServices('all',this)">Tous</button><button class="filter" onclick="filterServices('info',this)">💻 Informatique</button><button class="filter" onclick="filterServices('design',this)">🎨 Design</button><button class="filter" onclick="filterServices('terrain',this)">🌿 Débroussaillage</button><button class="filter" onclick="filterServices('wifi',this)">📶 Wi-Fi</button></div>
+
+<div class="products" id="products">
+
+      <article class="product reveal" data-category="wifi" data-search="wifi code internet 3 heures 100">
+        <button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">📶</div>
+        <h3>Code Wi-Fi — 3 heures</h3><p>Accès Wi-Fi pour une durée de 3 heures.</p><div class="price">100 F</div>
+        <button class="btn primary" onclick="addWifiToCart('Code Wi-Fi — 3 heures','100 F','3 heures')">Commander</button>
+      </article>
+      <article class="product reveal" data-category="wifi" data-search="wifi code internet 24 heures 300">
+        <button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">📶</div>
+        <h3>Code Wi-Fi — 24 heures</h3><p>Accès Wi-Fi pour 24 heures.</p><div class="price">300 F</div>
+        <button class="btn primary" onclick="addWifiToCart('Code Wi-Fi — 24 heures','300 F','24 heures')">Commander</button>
+      </article>
+      <article class="product reveal" data-category="wifi" data-search="wifi code internet 3 jours 500">
+        <button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">📶</div>
+        <h3>Code Wi-Fi — 3 jours</h3><p>Accès Wi-Fi pour 3 jours.</p><div class="price">500 F</div>
+        <button class="btn primary" onclick="addWifiToCart('Code Wi-Fi — 3 jours','500 F','3 jours')">Commander</button>
+      </article>
+      <article class="product gold reveal" data-category="wifi" data-search="wifi code internet semaine 1000">
+        <button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">🚀</div>
+        <h3>Code Wi-Fi — 1 semaine</h3><p>Formule longue durée pour une semaine.</p><div class="price">1 000 F</div>
+        <button class="btn primary" onclick="addWifiToCart('Code Wi-Fi — 1 semaine','1 000 F','1 semaine')">Commander</button>
+      </article>
+      <article class="product gold reveal" data-category="wifi" data-search="wifi code internet mois 2500">
+        <button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">🌐</div>
+        <h3>Code Wi-Fi — 1 mois</h3><p>Formule longue durée pour un mois.</p><div class="price">2 500 F</div>
+        <button class="btn primary" onclick="addWifiToCart('Code Wi-Fi — 1 mois','2 500 F','1 mois')">Commander</button>
+      </article>
+
+<article class="product reveal" data-category="info" data-search="installation logiciels informatique"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">💻</div><h3>Installation de logiciels</h3><p>Installation et configuration de logiciels selon vos besoins.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Installation de logiciels','Informatique')">Ajouter au panier</button></article>
+<article class="product reveal" data-category="info" data-search="maintenance informatique"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">🛠️</div><h3>Maintenance informatique</h3><p>Entretien, optimisation et vérification de votre matériel.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Maintenance informatique','Informatique')">Ajouter au panier</button></article>
+<article class="product reveal" data-category="info" data-search="depannage ordinateur informatique"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">🔧</div><h3>Dépannage informatique</h3><p>Diagnostic et résolution des problèmes matériels ou logiciels courants.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Dépannage informatique','Informatique')">Ajouter au panier</button></article>
+<article class="product reveal" data-category="info" data-search="formatage reinstallation ordinateur"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">♻️</div><h3>Formatage & réinstallation</h3><p>Réinstallation propre et remise en service de votre ordinateur.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Formatage & réinstallation','Informatique')">Ajouter au panier</button></article>
+<article class="product reveal" data-category="info" data-search="sauvegarde donnees fichiers"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">💾</div><h3>Sauvegarde de données</h3><p>Sauvegarde et transfert de vos fichiers importants avant intervention.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Sauvegarde de données','Informatique')">Ajouter au panier</button></article>
+<article class="product reveal" data-category="info" data-search="reinitialisation appareil icloud gmail compte"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">📱</div><h3>Réinitialisation d'appareil</h3><p>Assistance avec preuve de propriété et procédures officielles.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Réinitialisation d’appareil / assistance compte','Informatique')">Ajouter au panier</button></article>
+<article class="product gold reveal" data-category="design" data-search="logo personnel entreprise design"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">🎨</div><h3>Logo personnel</h3><p>Création d'une identité visuelle personnalisée pour votre marque ou activité.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Logo personnel','Design')">Ajouter au panier</button></article>
+<article class="product gold reveal" data-category="design" data-search="banniere affiche publicité"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">🖼️</div><h3>Bannières & affiches</h3><p>Visuels modernes pour impression, WhatsApp, réseaux sociaux et événements.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Bannière ou affiche','Design')">Ajouter au panier</button></article>
+<article class="product gold reveal" data-category="design" data-search="flyer communication"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">📄</div><h3>Flyers professionnels</h3><p>Conception de flyers pour promouvoir produits, services ou événements.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Flyer professionnel','Design')">Ajouter au panier</button></article>
+<article class="product gold reveal" data-category="design" data-search="carte visite professionnelle premium"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">💳</div><h3>Carte de visite premium</h3><p>Création recto-verso professionnelle prête pour impression.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Carte de visite professionnelle premium','Design')">Ajouter au panier</button></article>
+<article class="product green reveal" data-category="terrain" data-search="debroussaillage terrain herbe jardin"><button class="favorite" onclick="favorite(this)">♡</button><div class="serviceicon">🌿</div><h3>Débroussaillage</h3><p>Débroussaillage de terrains, parcelles, villas et espaces verts.</p><div class="price">Sur devis</div><button class="btn primary" onclick="addToCart('Débroussaillage','Terrain')">Ajouter au panier</button></article>
+</div></div></section>
+
+<section id="realisations"><div class="container"><div class="section-head reveal"><div><div class="eyebrow">CRÉATIVITÉ BKMS</div><h2>Nos univers créatifs</h2></div><p>Une identité visuelle cohérente pour votre activité, votre commerce ou votre marque personnelle.</p></div>
+<div class="gallery"><div class="gallerycard reveal"><strong>🎨 Logos</strong><span>Identité visuelle personnalisée</span></div><div class="gallerycard reveal"><strong>🖼️ Affiches</strong><span>Communication événementielle</span></div><div class="gallerycard reveal"><strong>📄 Flyers</strong><span>Promotion de produits et services</span></div><div class="gallerycard reveal"><strong>💳 Cartes premium</strong><span>Professionnalisme dès le premier contact</span></div></div></div></section>
+
+<section id="avantages"><div class="container"><div class="section-head reveal"><div><div class="eyebrow">EXPÉRIENCE BKMS</div><h2>Pourquoi choisir BKMS ?</h2></div></div>
+<div class="features"><div class="feature reveal"><b>⚡ Demande instantanée</b><p>Votre panier devient automatiquement un message WhatsApp structuré.</p></div><div class="feature reveal"><b>📱 Mobile First</b><p>Interface pensée pour téléphone, tablette et ordinateur.</p></div><div class="feature reveal"><b>✨ Design premium</b><p>Animations, effets lumineux et interface moderne.</p></div><div class="feature reveal"><b>🔎 Recherche rapide</b><p>Trouvez immédiatement le service dont vous avez besoin.</p></div><div class="feature reveal"><b>💾 Panier mémorisé</b><p>Votre panier reste enregistré dans votre navigateur.</p></div><div class="feature reveal"><b>🤝 Relation directe</b><p>Une demande simple, puis échange direct avec BKMS MULTISERVICE.</p></div></div></div></section>
+
+<section><div class="container"><div class="section-head reveal"><div><div class="eyebrow">CONFIANCE</div><h2>L'expérience client avant tout.</h2></div></div>
+<div class="reviews"><div class="review reveal"><div class="stars">★★★★★</div><p>« Une présentation moderne et simple à utiliser. »</p><small>Client BKMS</small></div><div class="review reveal"><div class="stars">★★★★★</div><p>« La demande par WhatsApp rend le contact beaucoup plus rapide. »</p><small>Client BKMS</small></div><div class="review reveal"><div class="stars">★★★★★</div><p>« Une solution professionnelle pour présenter mes services. »</p><small>Client BKMS</small></div></div></div></section>
+
+<section id="contact"><div class="container"><div class="contactgrid"><div class="contactbox reveal"><div class="eyebrow">CONTACT DIRECT</div><h2>Votre projet commence ici.</h2><p style="color:var(--muted);line-height:1.7;margin-top:12px">Expliquez votre besoin et recevez les informations concernant le prix et le délai.</p><div class="actions"><a class="btn primary" href="https://wa.me/2250704062815" target="_blank">💬 WhatsApp</a><a class="btn secondary" href="mailto:kone2ivoires@gmail.com">✉️ Email</a></div></div><div class="contactbox reveal"><div class="contactlist"><div class="contactitem">📞 <b>0704062815</b></div><div class="contactitem">📞 <b>0586869894</b></div><div class="contactitem">✉️ <b>kone2ivoires@gmail.com</b></div><div class="contactitem">📍 <b>Abidjan — Côte d'Ivoire</b></div></div></div></div></div></section>
+</main>
+
+
+<div class="quote-modal" id="quoteModal">
+  <div class="quote-backdrop" onclick="closeQuote()"></div>
+  <div class="quote-card">
+    <div class="quote-top"><div><div class="eyebrow">BKMS MULTISERVICE • DEVIS</div><h2>Créer mon devis</h2></div><button class="close" onclick="closeQuote()">×</button></div>
+    <div class="quote-steps"><span class="active">1. Services</span><span>2. Informations</span><span>3. WhatsApp</span></div>
+    <div class="quote-body">
+      <div class="quote-selected" id="quoteSelected"></div>
+      <div class="form">
+        <input id="quoteName" placeholder="Nom / entreprise">
+        <input id="quotePhone" placeholder="Téléphone">
+        <input id="quoteEmail" type="email" placeholder="E-mail (facultatif)">
+        <select id="quoteZone"><option value="">Zone d'intervention / livraison</option><option>Abidjan</option><option>Autre commune d'Abidjan</option><option>Hors Abidjan</option></select>
+        <textarea id="quoteDetails" placeholder="Décrivez votre projet, dimensions, quantité, délai souhaité..."></textarea>
+        <div class="quote-actions"><button class="btn secondary" onclick="closeQuote()">Annuler</button><button class="btn primary" onclick="sendQuoteWhatsApp()">📲 Générer le devis WhatsApp</button></div>
+        <p class="note">Le devis final est confirmé après échange avec BKMS MULTISERVICE. Aucun paiement n'est demandé par cette page.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer"><div class="overlay" onclick="closeCart()"></div><aside class="panel"><div class="carthead"><h2>Votre demande</h2><button class="close" onclick="closeCart()">×</button></div><div class="items" id="items"></div><div class="summary"><strong id="summary">0 service sélectionné</strong></div><div class="form"><input id="name" placeholder="Votre nom"><input id="phone" placeholder="Votre téléphone"><select id="zone"><option value="">Zone d'intervention</option><option>Abidjan</option><option>Autre commune d'Abidjan</option><option>Hors Abidjan</option></select><textarea id="message" placeholder="Décrivez votre besoin..."></textarea><button class="btn primary" onclick="sendWhatsApp()">💬 Envoyer la demande sur WhatsApp</button><button class="btn secondary" onclick="clearCart()">Vider le panier</button><div class="note">Les prestations sont sur devis. Le prix et le délai sont confirmés avant intervention. Pour les appareils et comptes, assistance légitime uniquement avec preuve de propriété.</div></div></aside></div>
+
+<a class="wa" href="https://wa.me/2250704062815" target="_blank" aria-label="WhatsApp">💬</a>
+<button class="top" id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="admin-login" id="adminLogin">
+<div class="admin-login-card">
+<div class="eyebrow">BKMS MULTISERVICE • ESPACE PRIVÉ</div><h2>Administration</h2>
+<p style="color:var(--muted);font-size:13px;line-height:1.6">Tableau de bord local pour gérer ton catalogue et tes demandes.</p>
+<input id="adminUser" placeholder="Identifiant"><input id="adminPass" type="password" placeholder="Mot de passe">
+<div class="admin-error" id="adminError"></div>
+<button class="btn primary" onclick="loginAdmin()">Entrer</button>
+<button class="btn secondary" style="width:100%;margin-top:8px" onclick="closeAdminLogin()">Annuler</button>
+</div></div>
+<div class="admin-modal" id="adminModal"><div class="admin-shell">
+<aside class="admin-side"><div class="admin-brand">BKMS <small>SERVICE ADMIN</small></div>
+<div class="admin-nav"><button class="active" onclick="adminTab('dashboard',this)">📊 Tableau de bord</button><button onclick="adminTab('services',this)">🛍️ Services</button><button onclick="adminTab('quotes',this)">🧾 Demandes</button><button onclick="adminTab('settings',this)">⚙️ Paramètres</button></div>
+<button class="btn secondary" style="width:100%;margin-top:25px" onclick="closeAdmin()">Déconnexion</button></aside>
+<section class="admin-main"><div class="admin-head"><div><div class="eyebrow">BUSINESS CENTER</div><h2 id="adminTitle">Tableau de bord</h2></div><button class="admin-close" onclick="closeAdmin()">×</button></div>
+<div class="admin-view active" id="admin-dashboard"><div class="dashboard-grid">
+<div class="dash-card"><b id="dashServices">0</b><span>Services</span></div><div class="dash-card"><b id="dashQuotes">0</b><span>Demandes</span></div><div class="dash-card"><b id="dashPending">0</b><span>Nouvelles</span></div><div class="dash-card"><b id="dashCart">0</b><span>Panier actuel</span></div>
+</div><div class="contactbox" style="margin-top:22px"><div class="eyebrow">BKMS BUSINESS CENTER</div><h3 style="margin:7px 0">Bienvenue 👋</h3><p style="color:var(--muted);line-height:1.7;font-size:13px">Cette V4 permet de gérer localement le catalogue, les demandes de devis et les coordonnées commerciales. Pour un vrai système multi-appareils, nous ajouterons ensuite une base de données et une authentification serveur.</p></div></div>
+<div class="admin-view" id="admin-services"><div class="contactbox"><div class="eyebrow">CATALOGUE</div><h3 style="margin:7px 0 16px">Ajouter un service</h3><div class="admin-form"><input id="newName" placeholder="Nom du service"><select id="newCat"><option value="info">💻 Informatique</option><option value="design">🎨 Design</option><option value="terrain">🌿 Terrain</option></select><input id="newPrice" placeholder="Prix / tarif"><input id="newIcon" placeholder="Emoji"><textarea id="newDesc" class="full" placeholder="Description"></textarea></div><button class="btn primary" style="margin-top:10px" onclick="adminAddService()">+ Ajouter</button></div><div class="admin-list" id="adminServiceList"></div></div>
+<div class="admin-view" id="admin-quotes"><div class="contactbox"><div class="eyebrow">DEMANDES</div><h3 style="margin:7px 0">Demandes de devis</h3><p style="color:var(--muted);font-size:12px">Historique enregistré dans ce navigateur.</p></div><div id="quoteAdminList"></div></div>
+<div class="admin-view" id="admin-settings"><div class="contactbox"><div class="eyebrow">PARAMÈTRES</div><h3 style="margin:7px 0 16px">Coordonnées</h3><div class="admin-form"><input id="setPhone1" value="0704062815"><input id="setPhone2" value="0586869894"><input id="setEmail" class="full" value="kone2ivoires@gmail.com"><input id="setCity" class="full" value="Abidjan — Côte d'Ivoire"></div><button class="btn primary" style="margin-top:10px" onclick="saveSettings()">Enregistrer</button></div></div>
+</section></div></div>
+<div class="toast" id="toast"></div>
+
+<nav class="appbar" aria-label="Navigation mobile">
+  <a href="#" class="active"><span>⌂</span>Accueil</a>
+  <a href="#wifi"><span>📶</span>Wi-Fi</a>
+  <a href="#services"><span>▦</span>Services</a>
+  <button onclick="openCart()"><span>🛒</span>Panier <em id="mobileCount" style="font-style:normal;color:var(--gold)">0</em></button>
+  <a href="https://wa.me/2250704062815" target="_blank"><span>💬</span>WhatsApp</a>
+</nav>
+
+<footer><div class="container foot"><div><b>BKMS MULTISERVICE</b><br><span>Connecter • Créer • Simplifier</span></div><div>© <span id="year"></span> BKMS MULTISERVICE — Abidjan, Côte d'Ivoire</div></div></footer>
+
+
+<script>
+const KEY="bkms_multiservice_cart_v5";
+let cart=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function save(){localStorage.setItem(KEY,JSON.stringify(cart));}
+function esc(x){let d=document.createElement("div");d.textContent=x;return d.innerHTML;}
+
+function render(){
+  const n=cart.length;
+  document.getElementById("count").textContent=n; const mc=document.getElementById("mobileCount"); if(mc)mc.textContent=n;
+  const c2=document.getElementById("count2"); if(c2)c2.textContent=n;
+  document.getElementById("summary").textContent=n+(n>1?" services sélectionnés":" service sélectionné");
+  document.getElementById("items").innerHTML=n
+    ? cart.map((x,i)=>`<div class="item"><span>${esc(x.name)}${x.qty>1?` × ${x.qty}`:""}</span><button onclick="removeItem(${i})">Supprimer</button></div>`).join("")
+    : '<p style="color:#9eacbd;padding:20px 0">Votre sélection est vide.</p>';
+}
+
+function addToCart(name, category="Service", details=""){
+  const found=cart.find(x=>x.name===name);
+  if(found) found.qty=(found.qty||1)+1;
+  else cart.push({name,category,details,qty:1});
+  save();render();toast("✓ Service ajouté à votre demande");
+}
+
+
+function addWifiToCart(name, price, duration){
+  addToCart(name, "Wi-Fi", `${duration} — ${price}`);
+}
+
+function removeItem(i){cart.splice(i,1);save();render();toast("Service retiré");}
+function clearCart(){cart=[];save();render();toast("Sélection vidée");}
+
+function openCart(){document.getElementById("drawer").classList.add("open");document.body.classList.add("lock");render();}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.body.classList.remove("lock");}
+
+function openQuote(){
+  if(!cart.length){
+    toast("Ajoutez d'abord un service");
+    document.getElementById("services").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  document.getElementById("quoteSelected").innerHTML =
+    '<b>Votre sélection</b><div class="quote-list">'+
+    cart.map(x=>`<div>✓ ${esc(x.name)} <small>×${x.qty||1}</small></div>`).join("")+
+    '</div>';
+  document.getElementById("quoteModal").classList.add("open");
+  document.body.classList.add("lock");
+}
+
+function closeQuote(){document.getElementById("quoteModal").classList.remove("open");document.body.classList.remove("lock");}
+
+function sendQuoteWhatsApp(){
+ const quoteId="BKMS-"+String(Date.now()).slice(-6);adminQuotes.unshift({id:quoteId,date:new Date().toLocaleString("fr-FR"),name:document.getElementById("quoteName").value.trim()||"Non renseigné",phone:document.getElementById("quotePhone").value.trim()||"Non renseigné",services:cart.map(x=>({...x})),status:"Nouveau"});localStorage.setItem(QUOTES_KEY,JSON.stringify(adminQuotes));
+
+  if(!cart.length){toast("Ajoutez un service");return;}
+  const name=document.getElementById("quoteName").value.trim()||"Non renseigné";
+  const phone=document.getElementById("quotePhone").value.trim()||"Non renseigné";
+  const email=document.getElementById("quoteEmail").value.trim()||"Non renseigné";
+  const zone=document.getElementById("quoteZone").value||"Non précisée";
+  const details=document.getElementById("quoteDetails").value.trim()||"Aucune précision";
+  const services=cart.map((x,i)=>`${i+1}. ${x.name} — quantité: ${x.qty||1}`).join("\n");
+  const text=`Bonjour BKMS MULTISERVICE 👋
+
+Je souhaite demander un devis personnalisé.
+
+SERVICES :
+${services}
+
+CLIENT : ${name}
+TÉLÉPHONE : ${phone}
+EMAIL : ${email}
+ZONE : ${zone}
+
+DÉTAILS DU PROJET :
+${details}
+
+Merci de me communiquer le prix, le délai et les conditions.`;
+  window.open("https://wa.me/2250704062815?text="+encodeURIComponent(text),"_blank");
+  closeQuote();
+  toast("✓ Demande préparée pour WhatsApp");
+}
+
+function sendWhatsApp(){
+  if(!cart.length){toast("Ajoutez au moins un service");return;}
+  const n=document.getElementById("name").value.trim()||"Non renseigné";
+  const p=document.getElementById("phone").value.trim()||"Non renseigné";
+  const z=document.getElementById("zone").value||"Non précisée";
+  const m=document.getElementById("message").value.trim()||"Aucune précision";
+  const s=cart.map((x,i)=>`${i+1}. ${x.name} — quantité: ${x.qty||1}`).join("\n");
+  const text=`Bonjour BKMS MULTISERVICE 👋
+
+Je souhaite demander un devis.
+
+SERVICES :
+${s}
+
+NOM : ${n}
+TÉLÉPHONE : ${p}
+ZONE : ${z}
+
+DÉTAILS :
+${m}
+
+Merci de me confirmer le prix et le délai.`;
+  window.open("https://wa.me/2250704062815?text="+encodeURIComponent(text),"_blank");
+}
+
+function focusSearch(){
+  const el=document.getElementById("search");
+  el.focus();el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function searchServices(){
+  const q=document.getElementById("search").value.toLowerCase().trim();
+  document.querySelectorAll(".product").forEach(c=>c.style.display=c.dataset.search.includes(q)?"flex":"none");
+}
+function clearSearch(){document.getElementById("search").value="";searchServices();}
+function filterServices(cat,b){
+  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  document.querySelectorAll(".product").forEach(c=>c.style.display=cat==="all"||c.dataset.category===cat?"flex":"none");
+}
+function favorite(b){b.classList.toggle("active");b.textContent=b.classList.contains("active")?"♥":"♡";toast(b.classList.contains("active")?"♥ Ajouté aux favoris":"Favori retiré");}
+function toast(m){
+  const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");
+  clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(x=>obs.observe(x));
+
+const v=document.getElementById("visual");
+if(v&&matchMedia("(pointer:fine)").matches){
+  v.onmousemove=e=>{
+    let r=v.getBoundingClientRect(),x=e.clientX/r.width-.5,y=e.clientY/r.height-.5;
+    v.style.transform=`perspective(900px) rotateX(${-y*8}deg) rotateY(${x*10}deg)`;
+  };
+  v.onmouseleave=()=>v.style.transform="";
+}
+addEventListener("scroll",()=>document.getElementById("top").classList.toggle("show",scrollY>500));
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+addEventListener("load",()=>setTimeout(()=>document.getElementById("loader").classList.add("hide"),700));
+
+const ADMIN_KEY="bkms_multiservice_admin_services",QUOTES_KEY="bkms_multiservice_quotes_v5";
+let adminServices=JSON.parse(localStorage.getItem(ADMIN_KEY)||"null")||[];
+let adminQuotes=JSON.parse(localStorage.getItem(QUOTES_KEY)||"[]");
+function openAdminLogin(){document.getElementById("adminLogin").style.display="grid";document.getElementById("adminPass").focus()}
+function closeAdminLogin(){document.getElementById("adminLogin").style.display="none"}
+function loginAdmin(){if(document.getElementById("adminUser").value.trim()==="BKMS"&&document.getElementById("adminPass").value==="BKMS2026"){closeAdminLogin();document.getElementById("adminModal").classList.add("open");document.body.classList.add("lock");renderAdmin()}else document.getElementById("adminError").textContent="Identifiant ou mot de passe incorrect."}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("open");document.body.classList.remove("lock")}
+function adminTab(id,b){document.querySelectorAll(".admin-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".admin-view").forEach(x=>x.classList.remove("active"));document.getElementById("admin-"+id).classList.add("active");document.getElementById("adminTitle").textContent=b.textContent.replace(/^.\s*/,"");renderAdmin()}
+function renderAdmin(){document.getElementById("dashServices").textContent=adminServices.length;document.getElementById("dashQuotes").textContent=adminQuotes.length;document.getElementById("dashPending").textContent=adminQuotes.filter(q=>q.status==="Nouveau").length;document.getElementById("dashCart").textContent=typeof cart!=="undefined"?cart.length:0;document.getElementById("adminServiceList").innerHTML=adminServices.length?adminServices.map((s,i)=>`<div class="admin-service"><div><b>${esc(s.icon)} ${esc(s.name)}</b><br><small>${esc(s.price)} • ${esc(s.desc)}</small></div><button class="mini danger" onclick="deleteAdminService(${i})">Supprimer</button></div>`).join(""):'<p style="color:var(--muted);padding:18px">Aucun service ajouté par l’administrateur.</p>';document.getElementById("quoteAdminList").innerHTML=adminQuotes.length?adminQuotes.map((q,i)=>`<div class="admin-service"><div><b>${esc(q.id)} — ${esc(q.name)}</b><br><small>${esc(q.phone)} • ${esc(q.date)}<br>${q.services.map(s=>esc(s.name)).join(", ")}</small></div><div class="admin-actions"><span class="status">${esc(q.status)}</span><button class="mini" onclick="doneQuote(${i})">Terminer</button></div></div>`).join(""):'<p style="color:var(--muted);padding:18px">Aucune demande enregistrée.</p>'}
+function adminAddService(){let name=document.getElementById("newName").value.trim();if(!name)return toast("Indiquez le nom du service");adminServices.push({name,cat:document.getElementById("newCat").value,price:document.getElementById("newPrice").value.trim()||"Sur devis",icon:document.getElementById("newIcon").value.trim()||"✨",desc:document.getElementById("newDesc").value.trim()||"Service BKMS MULTISERVICE"});localStorage.setItem(ADMIN_KEY,JSON.stringify(adminServices));["newName","newPrice","newIcon","newDesc"].forEach(id=>document.getElementById(id).value="");renderAdmin();toast("✓ Service ajouté")}
+function deleteAdminService(i){adminServices.splice(i,1);localStorage.setItem(ADMIN_KEY,JSON.stringify(adminServices));renderAdmin();toast("Service supprimé")}
+function doneQuote(i){adminQuotes[i].status="Terminé";localStorage.setItem(QUOTES_KEY,JSON.stringify(adminQuotes));renderAdmin();toast("Demande terminée")}
+function saveSettings(){localStorage.setItem("bkms_multiservice_settings_v5",JSON.stringify({phone1:document.getElementById("setPhone1").value,phone2:document.getElementById("setPhone2").value,email:document.getElementById("setEmail").value,city:document.getElementById("setCity").value}));toast("✓ Coordonnées enregistrées")}
+</script>
+
+</body>
+</html>
