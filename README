@@ -1,0 +1,293 @@
+# 📱 BKMS MULTISERVICE
+
+> **BKMS MULTISERVICE — New Generation**  
+> Une application web/mobile moderne pour présenter les services BKMS, vendre des accès Wi-Fi et faciliter les commandes via WhatsApp.
+
+## 🚀 Présentation
+
+**BKMS MULTISERVICE** regroupe plusieurs services dans une seule interface :
+
+- 📶 Vente d'accès Wi-Fi
+- 💻 Services informatiques
+- 🎨 Création graphique
+- 🌿 Services de proximité
+- 🧾 Demandes de devis
+- 🛒 Panier et commandes
+- 💬 Contact et commandes via WhatsApp
+
+L'objectif est de proposer une expérience **simple, rapide, moderne et adaptée aux smartphones**, avec une évolution possible vers une application mobile grâce à WebToApp.
+
+## ✨ Fonctionnalités
+
+### 📶 BKMS Wi-Fi
+
+| Durée | Prix |
+|---|---:|
+| 3 heures | 100 F CFA |
+| 24 heures | 300 F CFA |
+| 3 jours | 500 F CFA |
+| 1 semaine | 1 000 F CFA |
+| 1 mois | 2 500 F CFA |
+
+> ⚠️ La génération automatique des codes Wi-Fi et le paiement automatique ne sont pas encore intégrés. Ils nécessiteront une infrastructure serveur/API et une connexion au système réseau utilisé par BKMS.
+
+### 💻 Services
+
+- Installation de logiciels
+- Maintenance informatique
+- Dépannage
+- Formatage
+- Sauvegarde
+- Réinitialisation d'appareils
+- Création de logos
+- Bannières
+- Affiches
+- Flyers
+- Cartes de visite professionnelles
+- Services de débroussaillage
+
+### 🛒 Panier
+
+Regroupement des prestations et offres Wi-Fi sélectionnées avant la commande.
+
+### 🧾 Devis
+
+Formulaire permettant au client de présenter son besoin et de demander une estimation.
+
+### 💬 WhatsApp
+
+Canal de contact et de commande rapide.
+
+## 📱 Navigation recommandée
+
+```text
+🏠 Accueil
+📶 Wi-Fi
+💼 Services
+🛒 Commande
+💬 WhatsApp
+```
+
+Menu latéral :
+
+```text
+🏠 Accueil
+📶 Codes Wi-Fi
+💻 Informatique
+🎨 Design graphique
+🌿 Débroussaillage
+🛒 Ma commande
+🧾 Demander un devis
+💬 WhatsApp
+📞 Contact
+ℹ️ À propos
+```
+
+## 🎨 Identité visuelle
+
+Couleurs proposées :
+
+```text
+Fond       #050B14
+Carte      #FFFFFF
+Texte      #111827
+Accent     #008CFF
+```
+
+Le design utilise une interface responsive, des cartes modernes, des effets lumineux et l'identité **BKMS MULTISERVICE**.
+
+## 🧱 Technologies
+
+- HTML5
+- CSS3
+- JavaScript
+- Responsive Design
+- Hébergement statique
+- Préparation WebToApp
+
+La version actuelle reste volontairement légère afin d'être facile à modifier avec **Notepad++** ou **VS Code**.
+
+## 📂 Structure recommandée
+
+```text
+BKMS-MULTISERVICE/
+│
+├── index.html
+├── style.css
+├── app.js
+├── assets/
+│   ├── logo/
+│   ├── images/
+│   └── icons/
+│
+├── README.md
+└── LICENSE
+```
+
+Si le projet est actuellement dans un seul fichier HTML, il pourra être séparé progressivement en `index.html`, `style.css` et `app.js`.
+
+## 🌐 Hébergement
+
+Le projet peut être publié sur :
+
+- Netlify
+- Cloudflare Pages
+- GitHub Pages
+
+Puis l'URL publique peut être utilisée comme source dans WebToApp :
+
+```text
+GitHub
+   ↓
+Hébergement
+   ↓
+URL publique BKMS
+   ↓
+WebToApp
+   ↓
+📱 Application BKMS MULTISERVICE
+```
+
+## 📲 WebToApp
+
+Configuration recommandée :
+
+**Mise en page :**
+
+```text
+Menu latéral
+```
+
+**Barre principale :**
+
+```text
+Accueil
+Wi-Fi
+Services
+Commande
+WhatsApp
+```
+
+Les permissions inutiles doivent rester désactivées pour la version actuelle.
+
+## 🔄 Système de mise à jour
+
+Le principe recommandé est de conserver une URL principale :
+
+```text
+Application BKMS
+       ↓
+URL du site
+       ↓
+Nouvelle version HTML/CSS/JS
+```
+
+Exemple :
+
+```text
+V5
+ ↓
+V5.1
+ ↓
+V5.2
+ ↓
+V6
+```
+
+Ainsi, les améliorations du site peuvent être publiées sans reconstruire toute l'application à chaque petite modification.
+
+## 🔐 Sécurité
+
+La version actuelle est principalement côté client.
+
+Pour une utilisation professionnelle à grande échelle, il faudra prévoir côté serveur :
+
+- Authentification sécurisée
+- Base de données
+- Gestion des utilisateurs
+- Gestion des commandes
+- Paiement sécurisé
+- API Wi-Fi
+- Gestion des codes d'accès
+- Journalisation des opérations
+- Protection des données
+
+**Ne jamais placer de mots de passe administrateur, clés API privées ou secrets dans le JavaScript public.**
+
+## 🗺️ Feuille de route
+
+### ✅ Phase 1 — Interface
+
+- [x] Identité BKMS MULTISERVICE
+- [x] Catalogue de services
+- [x] Module Wi-Fi
+- [x] Panier
+- [x] Devis
+- [x] WhatsApp
+- [x] Interface mobile
+- [x] Préparation WebToApp
+
+### 🔄 Phase 2 — Mise en ligne
+
+- [ ] Dépôt GitHub
+- [ ] Hébergement
+- [ ] Domaine personnalisé
+- [ ] Configuration WebToApp
+- [ ] Icône officielle
+- [ ] Tests Android
+
+### 🚀 Phase 3 — Automatisation
+
+- [ ] Backend
+- [ ] Base de données
+- [ ] Comptes clients
+- [ ] Gestion des commandes
+- [ ] Génération automatique des codes Wi-Fi
+- [ ] Intégration réseau
+- [ ] Paiement en ligne
+- [ ] Tableau de bord administrateur
+
+## 🧪 Installation locale
+
+```bash
+git clone https://github.com/VOTRE-COMPTE/BKMS-MULTISERVICE.git
+cd BKMS-MULTISERVICE
+```
+
+Puis ouvrir `index.html` dans un navigateur.
+
+## 🤝 Contribution
+
+Les améliorations peuvent être organisées par fonctionnalités :
+
+```text
+feature/wifi
+feature/cart
+feature/whatsapp
+feature/webtoapp
+feature/admin
+```
+
+Avant chaque publication :
+
+1. Tester sur ordinateur.
+2. Tester sur smartphone.
+3. Vérifier le panier.
+4. Vérifier WhatsApp.
+5. Vérifier les liens.
+6. Publier uniquement une version fonctionnelle.
+
+## 📄 Licence
+
+Pour un projet commercial BKMS, définir clairement les droits d'utilisation avant de rendre le code public.
+
+## 📞 BKMS MULTISERVICE
+
+**BKMS MULTISERVICE**  
+*Des services numériques et de proximité dans une seule application.*
+
+📶 Wi-Fi • 💻 Informatique • 🎨 Design • 🧾 Devis • 💬 WhatsApp
+
+---
+
+**BKMS MULTISERVICE — New Generation**
